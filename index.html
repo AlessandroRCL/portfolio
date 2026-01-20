@@ -9,368 +9,151 @@
     <link rel="stylesheet" href="mediaqueries.css" />
   </head>
   <body>
-    <nav id="desktop-nav">
-      <div class="logo">Alessandro</div>
-      <div>
-        <ul class="nav-links">
+    
+    <header>
+      <h1 class = "LogoName"> { ALESSANDRO } </h1>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
         </ul>
-      </div>
-    </nav>
-    <nav id="hamburger-nav">
-      <div class="logo">Alessandro</div>
-      <div class="hamburger-menu">
-        <div class="hamburger-icon" onclick="toggleMenu()">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-        <div class="menu-links">
-          <li><a href="#about" onclick="toggleMenu()">About</a></li>
-          <li><a href="#skills" onclick="toggleMenu()">Skills</a></li>
-          <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
-          <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
-        </div>
-      </div>
-    </nav>
-    <section id="profile">
-      <div class="section__pic-container">
-        <img src="media/Logo.png" alt="Alessandro profile picture" />
-      </div>
-      <div class="section__text">
-        <p class="section__text__p1">Hello, I'm</p>
-        <h1 class="title">Alessandro</h1>
-        <p class="section__text__p2">Software engineering student</p>
-        <div class="btn-container">
-          <button
-            class="btn btn-color-2"
-            onclick="window.open('media/Mi_curriculum.pdf')"
-          >
-            Download CV
-          </button>
-          <button class="btn btn-color-1" onclick="location.href='./#contact'">
-            Contact Info
-          </button>
-        </div>
-        <div id="socials-container">
-          <img
-            src="media/linkedin.png"
-            alt="My LinkedIn profile"
-            class="icon"
-            onclick="location.href='https://www.linkedin.com/in/alessandro-condori-lozano-934085258/'"
-          />
-          <img
-            src="media/github.png"
-            alt="My Github profile"
-            class="icon"
-            onclick="location.href='https://github.com/AlessandroRCL'"
-          />
-        </div>
-      </div>
-    </section>
-    <section id="about">
-      <p class="section__text__p1">Get To Know More</p>
-      <h1 class="title">About Me</h1>
-      <div class="section-container">
-        <div class="section__pic-container">
-          <img
-            src="media/BOBTORONJA.jpg"
-            alt="Profile picture"
-            class="about-pic"
-          />
-        </div>
-        <div class="about-details-container">
-          <div class="about-containers">
-            <div class="details-container">
-              <img
-                src="media/experience.png"
-                alt="Experience icon"
-                class="icon"
-              />
-              <h3>Experience</h3>
-              <p>Selftaught<br />Frontend</p>
-            </div>
-            <div class="details-container">
-              <img
-                src="media/education.png"
-                alt="Education icon"
-                class="icon"
-              />
-              <h3>Education</h3>
-              <p>Universidad Peruana de Ciencias Aplicadas <br />En curso</p>
-            </div>
-          </div>
-          <div class="text-container">
-            <p>
-              Software Engineering Student, 20 years old! Learning every day.
-            </p>
-          </div>
-        </div>
-      </div>
-      <img
-        src="media/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#skills'"
-      />
-    </section>
-    <section id="skills">
-      <p class="section__text__p1">Explore My</p>
-      <h1 class="title">Skills</h1>
-      <div class="skills-details-container">
-        <div class="about-containers">
-          <div class="details-container">
-            <h2 class="skills-sub-title">Programming Languages</h2>
-            <div class="article-container">
-              <article>
-                <img
-                  src="media/checkmark.png"
-                  alt="Skills icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>HTML</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="media/checkmark.png"
-                  alt="Skills icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>CSS</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="media/checkmark.png"
-                  alt="Skills icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>C++</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="media/checkmark.png"
-                  alt="Skills icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>JavaScript</h3>
-                  <p>Basic</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="media/checkmark.png"
-                  alt="Skills icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>TypeScript</h3>
-                  <p>Basic</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="media/checkmark.png"
-                  alt="Skills icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Python</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-            </div>
-          </div>
-          <div class="details-container">
-            <h2 class="skills-sub-title">Development Tools</h2>
-            <div class="article-container">
-              <article>
-                <img
-                  src="media/checkmark.png"
-                  alt="Skills icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>SQLServer</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="media/checkmark.png"
-                  alt="Skills icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Mongo DB</h3>
-                  <p>Basic</p> 
-                </div>
-              </article>
-              <article>
-                <img
-                  src="media/checkmark.png"
-                  alt="Skills icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>VisualStudio</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="media/checkmark.png"
-                  alt="Skills icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Git</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </div>
-      <img
-        src="media/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#projects'"
-      />
-    </section>
-    <section id="projects">
-      <p class="section__text__p1">Browse My Recent</p>
-      <h1 class="title">Projects</h1>
-      <div class="skills-details-container">
-        <div class="about-containers">
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="media/calculadora.PNG"
-                alt="Project 1"
-                class="project-img"
-              />
-            </div>
-            <h2 class="skills project-title">Project One</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/AlessandroRCL'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="media/login page.PNG"
-                alt="Project 2"
-                class="project-img"
-              />
-            </div>
-            <h2 class="skills-sub-title project-title">Project Two</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/AlessandroRCL'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="media/En_Proceso.jpg"
-                alt="Project 3"
-                class="project-img"
-              />
-            </div>
-            <h2 class="skills-sub-title project-title">Project Three</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/AlessandroRCL'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <img
-        src="media/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#contact'"
-      />
-    </section>
-    <section id="contact">
-      <p class="section__text__p1">Get in Touch</p>
-      <h1 class="title">Contact Me</h1>
-      <div class="contact-info-upper-container">
-        <div class="contact-info-container">
-          <img
-            src="media/email.png"
-            alt="Email icon"
-            class="icon contact-icon email-icon"
-          />
-          <p><a href="mailto:alessandrocndr@gmail.com">alessandrocndr@gmail.com</a></p>
-        </div>
-        <div class="contact-info-container">
-          <img
-            src="media/linkedin.png"
-            alt="LinkedIn icon"
-            class="icon contact-icon"
-          />
-          <p><a href="https://www.linkedin.com/in/alessandro-condori-lozano-934085258/">LinkedIn</a></p>
-        </div>
-      </div>
-    </section>
+      </nav>
+    </header>
+
+    <main>
+
+      <section class = "home">
+        <section class = "cover">
+          <p> { </p>
+          <p> Hola, soy </p>
+          <h1> Alessandro </h1>
+          <p> Soy un desarrollador Full Stack </p>
+          <p> } </p>
+        </section>
+        <section class = "byalecodev">
+          <p> by alecodev </p>
+        </section>
+        <section class = "contactcover">
+          <p> Puedes contactarme por estos medios </p>
+          <button> Github <img src="" alt=""> </button>
+          <button> LinkedIn <img src="" alt=""> </button>
+          <button> curriculum <img src="" alt=""> </button>
+        </section>
+        
+
+      </section>
+
+      <section class = "about">
+
+        <H1>¿QUIEN SOY?</H1>
+
+        <p>Soy Alessandro Ramiro Condori Lozano, un estudiante de Ingenieria de Software tengo 20 años y soy de Peru. Mientras que estudiaba
+          trabaje como bartender y mozo, desarrollando actitudes de trabajo en equipo y el poder de sociabilizar facilmente con clientes, pero mi
+          verdadera pasion siempre fue el desarrollo web. Como desarrollador web, mi objetivo es transformar las ideas de los clientes en sitios web
+          atractivos y funcionales. Comprometido a superar expectativas y ayudar a lograr los objetivos en linea. Mi trasfondo en el bar y como
+          asesor gastronomico me ha proporcionado una mentalidad creativa y una habilidad innata para resolver problemas. Estoy emocionado por la
+          oportunidad de seguir creciendo en el desarrollo web y aplicar mis habilidades en cada proyecto.
+        </p>
+      </section>
+
+      <section class = "skills">
+
+        <h1>SKILLS</h1>
+
+        <p>Estos son los lenguajes usados:</p>
+
+        <section class="box-python">
+          <header>#1</header>
+          <img src="" alt="">
+          <h1>PYTHON</h1>
+          <p>Basico</p>
+        </section>
+
+        <section class="box-css">
+          <header>#2</header>
+          <img src="" alt="">
+          <h1>CSS</h1>
+          <p>Basico</p>
+        </section>
+
+        <section class="box-C++">
+          <header>#3</header>
+          <img src="" alt="">
+          <h1>C++</h1>
+          <p>Basico</p>
+        </section>
+
+        <section class="box-C#">
+          <header>#4</header>
+          <img src="" alt="">
+          <h1>C#</h1>
+          <p>Basico</p>
+        </section>
+
+        <section class="box-javaScript">
+          <header>#5</header>
+          <img src="" alt="">
+          <h1>JavaScript</h1>
+          <p>Basico</p>
+        </section>
+
+        <section class="box-typeScript">
+          <header>#6</header>
+          <img src="" alt="">
+          <h1>TypeScript</h1>
+          <p>Basico</p>
+        </section>
+
+        <section class="box-php">
+          <header>#7</header>
+          <img src="" alt="">
+          <h1>PHP</h1>
+          <p>Basico</p>
+        </section>
+
+        <section class="box-python">
+          <header>#8</header>
+          <img src="" alt="">
+          <h1>Python</h1>
+          <p>Basico</p>
+        </section>
+
+      </section>
+
+      <section class = "projects">
+
+        <h1>PROYECTOS</h1>
+
+        <p>En esta seccion se encontraran mis projectos personales y tambien ejercicios realizados por mi</p>
+        
+        <section class="box-calculator">
+          <img src="" alt="">
+          <h1>Calculadora</h1>
+          <p>Lenguaje usado: Python</p>
+        </section>
+
+        <section class="box-inicio">
+          <img src="" alt="">
+          <h1>Inicio</h1>
+          <p>Lenguaje usado: html, css, javascript</p>
+        </section>
+
+      </section>
+
+    </main>
+
     <footer>
       <nav>
-        <div class="nav-links-container">
-          <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+        </ul>
       </nav>
-      <p>Copyright &#169; 2023 Alessandro Condori. All Rights Reserved.</p>
+      <p>Copyright &#169; 2025 Alessandro Condori. All Rights Reserved.</p>
     </footer>
     <script src="script.js"></script>
   </body>
