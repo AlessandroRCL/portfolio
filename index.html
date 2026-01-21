@@ -10,170 +10,113 @@
   </head>
   <body>
     
-    <header>
-      <h1 class = "LogoName"> { ALESSANDRO } </h1>
-      <nav>
-        <ul>
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
+    <header class = "site-header">
+      <a class="logo" href="#home" aria-label="Ir al inicio">
+        <span class="logo-text">{ ALESSANDRO }</span>
+      </a>
+      
+      <nav class="site-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#home">Home</a></li>
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#skills">Skills</a></li>
+          <li><a class="nav-link" href="#projects">Projects</a></li>
         </ul>
       </nav>
     </header>
 
     <main>
+  <section id="home" class="home">
+    <div class="home-center">
+      <div class="home-cover">
+        <p>{</p>
+        <p>Hola, soy</p>
+        <h1>Alessandro</h1>
+        <p>Soy un desarrollador Full Stack</p>
+        <p>Quemare a Crazy llama y vendere la BD de PeruBn</p>
+        <p>}</p>
+      </div>
 
-      <section class = "home">
-        <section class = "cover">
-          <p> { </p>
-          <p> Hola, soy </p>
-          <h1> Alessandro </h1>
-          <p> Soy un desarrollador Full Stack </p>
-          <p> } </p>
-        </section>
-        <section class = "byalecodev">
-          <p> by alecodev </p>
-        </section>
-        <section class = "contactcover">
-          <p> Puedes contactarme por estos medios </p>
-          <button> Github <img src="" alt=""> </button>
-          <button> LinkedIn <img src="" alt=""> </button>
-          <button> curriculum <img src="" alt=""> </button>
-        </section>
-        
+      <p class="byline">by alecodev</p>
+    </div>
 
-      </section>
+    <div class="home-contact">
+      <p>Puedes contactarme por estos medios</p>
 
-      <section class = "about">
+      <a class="btn" href="TU_URL_GITHUB" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="TU_URL_LINKEDIN" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="TU_CV.pdf" target="_blank" rel="noopener">Currículum</a>
+    </div>
+  </section>
 
-        <h1>¿QUIEN SOY?</h1>
+  <section id="about" class="about">
+    <h2>¿Quién soy?</h2>
 
-        <p>Soy Alessandro Ramiro Condori Lozano, un estudiante de Ingenieria de Software tengo 20 años y soy de Peru. Mientras que estudiaba
-          trabaje como bartender y mozo, desarrollando actitudes de trabajo en equipo y el poder de sociabilizar facilmente con clientes, pero mi
-          verdadera pasion siempre fue el desarrollo web. Como desarrollador web, mi objetivo es transformar las ideas de los clientes en sitios web
-          atractivos y funcionales. Comprometido a superar expectativas y ayudar a lograr los objetivos en linea. Mi trasfondo en el bar y como
-          asesor gastronomico me ha proporcionado una mentalidad creativa y una habilidad innata para resolver problemas. Estoy emocionado por la
-          oportunidad de seguir creciendo en el desarrollo web y aplicar mis habilidades en cada proyecto.
-        </p>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>...</p>
+      </div>
 
-        <img src="" alt="">
+      <img src="TU_FOTO.jpg" alt="Foto de Alessandro" />
+    </div>
 
-        <section class="Education">
+    <section class="education">
+      <h3>Educación</h3>
+      <article class="edu-card">
+        <h4>Ingeniería de Software</h4>
+        <p>Universidad Peruana de Ciencias Aplicadas</p>
+        <p>Mar 2021 - Actualidad</p>
+      </article>
+    </section>
 
-          <section class="UPC">
-          <img src="" alt="">
-          <h1> Ingeniero de Software</h1>
-          <h2> Universidad Peruana de Ciencias Aplicadas</h2>
-          <p> Mar 2021 - actualidad</p>
-        </section>
+    <section class="work">
+      <h3>Experiencia laboral</h3>
+      <article class="job-card">
+        <h4>NovoGroup</h4>
+        <p>Mar 2025 - Actualidad</p>
+        <p>Soporte Tecnológico</p>
+      </article>
+    </section>
+  </section>
 
-        <section class="Cursos">
+  <section id="skills" class="skills">
+    <h2>Skills</h2>
+    <p>Estos son los lenguajes usados:</p>
 
-        </section>
+    <div class="skills-grid">
+      <article class="skill-card">
+        <span class="rank">#1</span>
+        <h3>Python</h3>
+        <p>Básico</p>
+      </article>
 
-        <section class="work-experience">
+      <article class="skill-card">
+        <span class="rank">#2</span>
+        <h3>CSS</h3>
+        <p>Básico</p>
+      </article>
+      <!-- etc -->
+    </div>
+  </section>
 
-        <h1>Experiencia Laboral</h1>
+  <section id="projects" class="projects">
+    <h2>Proyectos</h2>
+    <p>Aquí encontrarás mis proyectos personales y ejercicios.</p>
 
-        <section class="NovoGroup">
-          <img src="" alt="">
-          <h1> NovoGroup</h1>
-          <p> Mar 2025 - actualidad</p>
+    <div class="projects-grid">
+      <article class="project-card">
+        <h3>Calculadora</h3>
+        <p>Lenguaje: Python</p>
+      </article>
 
-          <section>
-            <h1>
-              Soporte Tecnologico
-            </h1>
-          </section>
-        </section>
-        </section>
-      </section>
+      <article class="project-card">
+        <h3>Inicio</h3>
+        <p>Lenguajes: HTML, CSS, JavaScript</p>
+      </article>
+    </div>
+  </section>
+</main>
 
-      <section class = "skills">
-
-        <h1>SKILLS</h1>
-
-        <p>Estos son los lenguajes usados:</p>
-
-        <section class="box-python">
-          <header>#1</header>
-          <img src="" alt="">
-          <h1>PYTHON</h1>
-          <p>Basico</p>
-        </section>
-
-        <section class="box-css">
-          <header>#2</header>
-          <img src="" alt="">
-          <h1>CSS</h1>
-          <p>Basico</p>
-        </section>
-
-        <section class="box-C++">
-          <header>#3</header>
-          <img src="" alt="">
-          <h1>C++</h1>
-          <p>Basico</p>
-        </section>
-
-        <section class="box-C#">
-          <header>#4</header>
-          <img src="" alt="">
-          <h1>C#</h1>
-          <p>Basico</p>
-        </section>
-
-        <section class="box-javaScript">
-          <header>#5</header>
-          <img src="" alt="">
-          <h1>JavaScript</h1>
-          <p>Basico</p>
-        </section>
-
-        <section class="box-typeScript">
-          <header>#6</header>
-          <img src="" alt="">
-          <h1>TypeScript</h1>
-          <p>Basico</p>
-        </section>
-
-        <section class="box-php">
-          <header>#7</header>
-          <img src="" alt="">
-          <h1>PHP</h1>
-          <p>Basico</p>
-        </section>
-
-        <section class="box-python">
-          <header>#8</header>
-          <img src="" alt="">
-          <h1>Python</h1>
-          <p>Basico</p>
-        </section>
-
-      </section>
-
-      <section class = "projects">
-
-        <h1>PROYECTOS</h1>
-
-        <p>En esta seccion se encontraran mis projectos personales y tambien ejercicios realizados por mi</p>
-        
-        <section class="box-calculator">
-          <img src="" alt="">
-          <h1>Calculadora</h1>
-          <p>Lenguaje usado: Python</p>
-        </section>
-
-        <section class="box-inicio">
-          <img src="" alt="">
-          <h1>Inicio</h1>
-          <p>Lenguaje usado: html, css, javascript</p>
-        </section>
-
-      </section>
-    </main>
 
     <footer>
       <nav>

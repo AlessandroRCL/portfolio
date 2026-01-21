@@ -1,0 +1,78 @@
+body{
+    margin: 0;
+    background-image: linear-gradient(black, white);
+}
+/*HEADER (Sticky + Degradado/Blur)*/
+
+.site-header{
+  position: sticky;   /* se queda pegado */
+  top: 0;
+  z-index: 1000;
+
+  background: #000;
+  color: #fff;
+
+  height: 56px;
+  padding: 6px 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* El ::after se puede anclar al header porque sticky ya cuenta como "posicionado" */
+.site-header::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+
+  height: 32px;
+  bottom: -18px; /* overlap 2px => elimina la línea */
+
+  background: linear-gradient(to bottom, rgba(0,0,0,1), rgba(0,0,0,0));
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+/*LOGO*/
+
+.logo{
+  text-decoration: none;
+  color: inherit;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+}
+
+.logo-text{
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/*NAV*/
+
+.nav-list{
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link{
+  text-decoration: none;
+  color: inherit;
+  padding: 4px 2px;
+}
+
+.nav-link:hover{
+  text-decoration: underline;
+}
+
+/*SCROLL UX*/
+
+html{ scroll-behavior: smooth; }
+section{ scroll-margin-top: 90px; }
