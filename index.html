@@ -1,134 +1,189 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Portfolio</title>
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="mediaqueries.css" />
-  </head>
-  <body>
-    
-    <header class = "site-header">
-      <a class="logo" href="#home" aria-label="Ir al inicio">
-        <span class="logo-text">{ ALESSANDRO }</span>
-      </a>
-      
-      <nav class="site-nav" aria-label="Navegación principal">
-        <ul class="nav-list">
-          <li><a class="nav-link" href="#home">Home</a></li>
-          <li><a class="nav-link" href="#about">About</a></li>
-          <li><a class="nav-link" href="#skills">Skills</a></li>
-          <li><a class="nav-link" href="#projects">Projects</a></li>
-        </ul>
-      </nav>
-    </header>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alessandro Condori, desarrollador de software</title>
+<meta name="claude:search" content="Portafolio personal en 3D de un desarrollador de software de Lima. Al bajar, o al lanzar dos telarañas y tocar una vez más, la cámara se balancea por una ciudad en rojo, azul y blanco, pasa por paneles con proyectos, una telaraña de habilidades y termina en un estadio lleno, con banderas y bengalas, donde se patean penales.">
+<meta name="description" content="Alessandro Condori, estudiante de Ingeniería de Software en Lima. Webs, automatización y redes. Un portafolio en 3D para recorrer.">
+<meta property="og:title" content="Alessandro Condori, desarrollador de software">
+<meta property="og:description" content="Webs, automatización y redes. Un portafolio en 3D para recorrer.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#d3142c">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-ink="claro">
+<a class="saltar" href="#proyectos">Ir a los proyectos</a>
+<canvas id="escena" aria-hidden="true"></canvas>
 
-    <main>
-  <section id="home" class="home">
-    <div class="home-center">
-      <div class="home-cover">
-        <p>{</p>
-        <p>Hola, soy</p>
-        <h1>Alessandro</h1>
-        <p>Soy un desarrollador Full Stack</p>
-        <p>Quemare a Crazy llama y vendere la BD de PeruBn</p>
-        <p>}</p>
+<p id="aviso" role="status"></p>
+
+<header>
+  <a class="marca" href="#inicio">alecodev</a>
+  <nav aria-label="Principal">
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#habilidades">Habilidades</a>
+    <a href="#cancha">Cancha</a>
+  </nav>
+  <div class="acciones">
+    <button id="movimiento" type="button"><span>Pausar</span> <span class="largo">movimiento</span></button>
+    <a class="boton chico" href="https://wa.me/51922758707?text=Hola%20Alessandro%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20contigo." target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp">Escríbeme</a>
+  </div>
+</header>
+
+<main>
+  <!-- data-paleta: rojo | blanco | azul. Cambia los colores de toda la ciudad 3D en esa sección. -->
+  <section id="inicio" class="parada" data-paleta="rojo" data-escena="inicio">
+    <div class="vista inicio">
+      <h1><span>Alessandro</span> <span>Condori</span></h1>
+      <p class="entrada">Soy desarrollador web y me gusta resolver problemas de la gente con ideas creativas. También mantengo en línea las redes de cuatro clínicas y, cuando no estoy programando, estoy viendo fútbol.</p>
+      <p class="botones"><a class="boton" href="#proyectos">Ver proyectos</a></p>
+      <p class="pista">Lanza dos telarañas a los edificios y toca una vez más para balancearte.</p>
+    </div>
+  </section>
+
+  <section id="sobre-mi" class="parada" data-paleta="blanco" data-escena="ciudad">
+    <div class="vista sobre">
+      <figure id="retrato"><div class="foto"><img src="media/alessandro.webp" width="1392" height="1798" alt="Alessandro, con gorra hacia atrás y polo negro"><canvas aria-hidden="true"></canvas></div></figure>
+      <div>
+        <h2>Experiencia adquirida hasta ahora</h2>
+        <p>Soy alumno de Ingeniería de Software en la UPC, a punto de terminar la carrera. Trabajo en el área de TI de NovoGroup, un grupo de clínicas, donde configuro todo tipo de equipos, desde redes hasta cámaras de vigilancia. Me encargo de que el área funcione, automatizo procesos y mejoro el entorno de trabajo de los usuarios. Además, tengo mi propia marca de desarrollo de software, KALEX.</p>
+        <dl>
+          <div><dt>NovoGroup</dt><dd>Área de TI</dd><dd>Desde marzo de 2025</dd></div>
+          <div><dt>KALEX</dt><dd>Desarrollo de software</dd><dd>Mi propia marca</dd></div>
+          <div><dt>UPC</dt><dd>Ingeniería de Software</dd><dd>Desde marzo de 2021, 85 % completado</dd></div>
+        </dl>
       </div>
-
-      <p class="byline">by alecodev</p>
-    </div>
-
-    <div class="home-contact">
-      <p>Puedes contactarme por estos medios</p>
-
-      <a class="btn" href="TU_URL_GITHUB" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="TU_URL_LINKEDIN" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="TU_CV.pdf" target="_blank" rel="noopener">Currículum</a>
     </div>
   </section>
 
-  <section id="about" class="about">
-    <h2>¿Quién soy?</h2>
-
-    <div class="about-grid">
-      <div class="about-text">
-        <p>...</p>
+  <!-- Cada proyecto es un panel publicitario en la ciudad.
+       data-panel elige el dibujo animado (js/paneles.js).
+       Para usar una captura real agrega: data-imagen="media/mi-captura.webp" (1024 x 640). -->
+  <section id="proyectos" class="parada" data-paleta="azul" data-escena="panel" data-panel="kalex">
+    <article class="vista proyecto">
+      <div>
+        <h2>KALEX Soluciones</h2>
+        <p>Es mi marca de desarrollo de software: páginas web, sistemas a medida y un ERP para negocios peruanos. La creé para que cada negocio tenga un software que se adapte a su forma de trabajar, y no al revés.</p>
+        <p class="hecho">Tecnologías: HTML, CSS, JavaScript y Figma</p>
+        <p><a class="boton" href="https://www.kalexsoluciones.com/" target="_blank" rel="noopener">Visitar kalexsoluciones.com</a></p>
       </div>
-
-      <img src="TU_FOTO.jpg" alt="Foto de Alessandro" />
-    </div>
-
-    <section class="education">
-      <h3>Educación</h3>
-      <article class="edu-card">
-        <h4>Ingeniería de Software</h4>
-        <p>Universidad Peruana de Ciencias Aplicadas</p>
-        <p>Mar 2021 - Actualidad</p>
-      </article>
-    </section>
-
-    <section class="work">
-      <h3>Experiencia laboral</h3>
-      <article class="job-card">
-        <h4>NovoGroup</h4>
-        <p>Mar 2025 - Actualidad</p>
-        <p>Soporte Tecnológico</p>
-      </article>
-    </section>
+    </article>
   </section>
 
-  <section id="skills" class="skills">
-    <h2>Skills</h2>
-    <p>Estos son los lenguajes usados:</p>
+  <section class="parada" data-paleta="azul" data-escena="panel" data-panel="nutby">
+    <article class="vista proyecto">
+      <div>
+        <h2>Creación de landing pages</h2>
+        <p>Creo soluciones creativas para que los negocios se presenten bien en internet y sus clientes los contacten fácil. Un ejemplo es Nutby Arantxa, la web de una nutricionista deportiva, que llevé de Figma a código.</p>
+        <p class="hecho">Tecnologías: HTML, CSS, JavaScript, Apps Script y Figma</p>
+      </div>
+    </article>
+  </section>
 
-    <div class="skills-grid">
-      <article class="skill-card">
-        <span class="rank">#1</span>
-        <h3>Python</h3>
-        <p>Básico</p>
-      </article>
+  <section class="parada" data-paleta="azul" data-escena="panel" data-panel="erp">
+    <article class="vista proyecto">
+      <div>
+        <h2>Mi propio ERP</h2>
+        <p>Un sistema para llevar la operación de una empresa en un solo lugar, pensado para emitir facturación electrónica con SUNAT. Es mi proyecto más grande y sigue en desarrollo.</p>
+        <p class="hecho">En construcción</p>
+      </div>
+    </article>
+  </section>
 
-      <article class="skill-card">
-        <span class="rank">#2</span>
-        <h3>CSS</h3>
-        <p>Básico</p>
-      </article>
-      <!-- etc -->
+  <section class="parada" data-paleta="azul" data-escena="panel" data-panel="salas">
+    <article class="vista proyecto">
+      <div>
+        <h2>Programación de salas quirúrgicas</h2>
+        <p>Organiza las cirugías del día en tres salas. Cada bloque toma el tamaño de lo que dura el procedimiento y el programa completo sale en PDF.</p>
+        <p class="hecho">Tecnologías: Excel y VBA</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="parada" data-paleta="azul" data-escena="panel" data-panel="asistencia">
+    <article class="vista proyecto">
+      <div>
+        <h2>Control de asistencia</h2>
+        <p>Registro de entradas y salidas con formularios y reloj en vivo. Calcula las tardanzas y entrega el reporte listo en PDF.</p>
+        <p class="hecho">Tecnologías: Excel y VBA</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="parada" data-paleta="azul" data-escena="panel" data-panel="inventario">
+    <article class="vista proyecto">
+      <div>
+        <h2>Inventario de TI para cinco sedes</h2>
+        <p>Los equipos de cuatro clínicas y una planta en un mismo lugar, con su sede y su mantenimiento. Cuando se acerca una fecha, avisa solo por Gmail y Google Calendar.</p>
+        <p class="hecho">Tecnologías: Google Sheets y Apps Script</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- data-uso es el texto que aparece al elegir la habilidad. -->
+  <section id="habilidades" class="parada" data-paleta="blanco" data-escena="habilidades">
+    <div class="vista habilidades">
+      <div class="texto">
+        <h2>Lo que uso, y en qué lo usé</h2>
+        <p>Mueve la telaraña con el cursor o el dedo. Elige un nudo para ver dónde lo puse a prueba.</p>
+        <p id="uso" aria-live="polite"><strong>JavaScript</strong> <span>KALEX Soluciones, Nutby Arantxa y este portafolio.</span></p>
+      </div>
+      <ul id="nudos">
+        <li><button data-uso="KALEX Soluciones, Nutby Arantxa y este portafolio.">JavaScript</button></li>
+        <li><button data-uso="Avisos por Gmail y Calendar del inventario, y el libro de reclamaciones de Nutby.">Apps Script</button></li>
+        <li><button data-uso="KALEX Soluciones y las siete páginas de Nutby.">HTML</button></li>
+        <li><button data-uso="Programación de salas quirúrgicas y control de asistencia.">VBA</button></li>
+        <li><button data-uso="Diseños adaptables a celular en KALEX y Nutby.">CSS</button></li>
+        <li><button data-uso="Access points y repetidores TP-Link y Omada en las clínicas.">Redes WiFi</button></li>
+        <li><button data-uso="El diseño de Nutby antes de pasarlo a código.">Figma</button></li>
+        <li><button data-uso="Scripts propios, como el que cambia el dominio en todo un sitio.">Python</button></li>
+        <li><button data-uso="Inventario de TI de cinco sedes.">Google Sheets</button></li>
+        <li><button data-uso="Control de versiones de mis proyectos, publicados en GitHub.">Git</button></li>
+        <li><button data-uso="Reportes y sistemas internos en NovoGroup.">Excel</button></li>
+        <li><button data-uso="Instalación y mantenimiento de equipos, impresoras y cámaras de vigilancia en las sedes.">Soporte TI</button></li>
+      </ul>
     </div>
   </section>
 
-  <section id="projects" class="projects">
-    <h2>Proyectos</h2>
-    <p>Aquí encontrarás mis proyectos personales y ejercicios.</p>
+  <!-- Para poner una imagen tuya en el telón detrás del arco agrega: data-telon="media/mi-imagen.webp"
+       Los textos de telones y trapos están al inicio de js/estadio.js. -->
+  <section id="cancha" class="parada" data-paleta="caldera" data-escena="cancha">
+    <div class="vista cancha">
+      <div class="texto">
+        <h2>Soy muy hincha de Alianza Lima</h2>
+        <p>Me encantan el fútbol, el deporte e ir al estadio. Aquí demuestro mi pasión por la cancha como mejor sé: programando.</p>
+      </div>
+      <p id="grito" aria-hidden="true"></p>
+      <div class="tiros">
+        <p class="orden">Elige dónde patear con un clic</p>
+        <button id="patear" type="button">Patear</button><!-- solo aparece al navegar con teclado -->
+        <p id="marcador" aria-live="polite">Goles: 0 de 0</p>
+      </div>
+    </div>
+  </section>
 
-    <div class="projects-grid">
-      <article class="project-card">
-        <h3>Calculadora</h3>
-        <p>Lenguaje: Python</p>
-      </article>
-
-      <article class="project-card">
-        <h3>Inicio</h3>
-        <p>Lenguajes: HTML, CSS, JavaScript</p>
-      </article>
+  <section id="contacto" class="parada ultima" data-paleta="rojo" data-escena="contacto">
+    <div class="vista contacto">
+      <h2>¿Armamos algo?</h2>
+      <p class="entrada">Cuéntame qué quieres construir, conectar o automatizar.</p>
+      <p><a class="correo" href="mailto:alessandro.1901.ramiro@gmail.com">alessandro.1901.ramiro@gmail.com</a></p>
+      <p class="botones">
+        <a class="boton" href="https://wa.me/51922758707?text=Hola%20Alessandro%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20contigo." target="_blank" rel="noopener">WhatsApp: 922 758 707</a>
+        <a class="boton" href="https://www.linkedin.com/in/alessandro-ramiro-condori-lozano-86b68a35b" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="boton" href="https://github.com/AlessandroRCL" target="_blank" rel="noopener">GitHub</a>
+      </p>
+      <footer>Alessandro Condori, Lima, Perú. 2026</footer>
     </div>
   </section>
 </main>
 
-
-    <footer>
-      <nav>
-        <ul>
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-        </ul>
-      </nav>
-      <p>Copyright &#169; 2025 Alessandro Condori. All Rights Reserved.</p>
-    </footer>
-    <script src="script.js"></script>
-  </body>
+<script src="js/three.min.js"></script>
+<script src="js/paneles.js"></script>
+<script src="js/mascara.js"></script>
+<script src="js/estadio.js"></script>
+<script src="js/escena.js"></script>
+<script src="js/app.js"></script>
+</body>
 </html>

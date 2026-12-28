@@ -1,0 +1,161 @@
+/* Une el scroll y los controles de la página con la escena 3D. */
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const cuerpo = document.body, canvas = $('#escena');
+  const paradas = $$('.parada');
+  paradas.forEach((p, i) => p.dataset.lado = i % 2 ? 1 : -1); // lado del panel 3D
+
+  /* Habilidades: funciona también sin 3D */
+  const uso = $('#uso'), nudos = $$('#nudos button');
+  let mundo = null;
+  nudos.forEach((b, k) => {
+    b.type = 'button'; b.setAttribute('aria-pressed', k === 0);
+    b.addEventListener('click', () => {
+      nudos.forEach(o => o.setAttribute('aria-pressed', o === b));
+      uso.querySelector('strong').textContent = b.textContent;
+      uso.querySelector('span').textContent = b.dataset.uso;
+      if (mundo) mundo.pulsarNudo(k);
+    });
+  });
+
+  try {
+    mundo = crearEscena(canvas, paradas.map(p => ({ ...p.dataset })));
+  } catch (e) {
+    console.warn('Sin 3D:', e); cuerpo.classList.add('sin3d'); mundo = null;
+  }
+
+  /* Movimiento: respeta la preferencia del sistema y se puede pausar */
+  const boton = $('#movimiento'), reducido = matchMedia('(prefers-reduced-motion: reduce)');
+  let mueve = !reducido.matches;
+  const pintaBoton = () => { boton.firstElementChild.textContent = mueve ? 'Pausar' : 'Activar'; };
+  pintaBoton();
+  boton.addEventListener('click', () => { mueve = !mueve; pintaBoton(); });
+  reducido.addEventListener('change', e => { mueve = !e.matches; pintaBoton(); });
+
+  /* Medidas de cada sección */
+  let tops = [], altos = [], V = 1;
+  const medir = () => {
+    V = innerHeight; tops = paradas.map(p => p.offsetTop); altos = paradas.map(p => p.offsetHeight);
+    if (mundo) mundo.medir();
+  };
+  let espera; const remedir = () => { clearTimeout(espera); espera = setTimeout(medir, 80); };
+  addEventListener('resize', remedir); medir();
+  document.fonts.ready.then(() => { medir(); if (mundo) mundo.redibujar(); });
+
+  /* Dónde estamos: parada actual y avance (0 a 1) hacia la siguiente */
+  const situar = y => {
+    let i = 0; while (i < tops.length - 1 && y >= tops[i + 1]) i++;
+    const quieto = Math.max(0, altos[i] - V), dentro = y - tops[i];
+    const u = i === tops.length - 1 ? 0 : Math.min(1, Math.max(0, (dentro - quieto) / Math.min(V, altos[i])));
+    return { parada: i, u, hold: quieto ? Math.min(1, Math.max(0, dentro / quieto)) : 0 };
+  };
+
+  const h1 = $$('h1 span'), retrato = $('#retrato .foto'), enlaces = $$('nav a');
+  const lista = $$('#nudos li'), habilidades = $('#habilidades');
+  const vistas = paradas.map(p => p.firstElementChild);
+  // en celular el menú se esconde al bajar y vuelve al subir
+  let previo = scrollY; addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - previo) > 8) { cuerpo.classList.toggle('bajando', y > previo && y > 80); previo = y; } }, { passive: true });
+  let suaveY = scrollY, px = 0, py = 0, ax = 0;
+
+  const dom = (y, ms) => {
+    // el texto que sale se desvanece antes de chocar con el menú
+    if (mundo) { const s = situar(y); vistas.forEach((v, i) => { const o = i === s.parada ? Math.min(1, Math.max(0, 1 - (s.u - .1) / .28)) : 1; if (v.o !== o) { v.o = o; v.style.opacity = o; } }); }
+    // color del encabezado según la sección que tiene detrás
+    let arriba = 0; while (arriba < tops.length - 1 && tops[arriba + 1] - y < 40) arriba++;
+    const ink = paradas[arriba].dataset.paleta === 'blanco' ? 'oscuro' : 'claro';
+    if (cuerpo.dataset.ink !== ink) cuerpo.dataset.ink = ink;
+    let id = ''; for (let i = arriba; i >= 0; i--) if (paradas[i].id) { id = paradas[i].id; break; }
+    enlaces.forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    // el nombre se estira y encoge, un renglón contra el otro
+    if (y < V) {
+      const s = mueve ? Math.sin(ms / 1900) * 7 + ax * 14 : 0;
+      h1[0].style.setProperty('--ancho', (82 + s).toFixed(1) + '%'); h1[1].style.setProperty('--ancho', (94 - s).toFixed(1) + '%');
+    }
+  };
+
+  let vuelo = null, msAnt = 0;
+  const CARGA = .5, VIAJE = 1.75;
+  const avanzar = dt => {
+    const v = vuelo; v.t += dt; let y, tension = 0;
+    if (v.t < CARGA) { const k = v.t / CARGA; tension = k * k * (3 - 2 * k); y = v.y0 + (v.yq - v.y0) * tension; }
+    else { const k = Math.min(1, (v.t - CARGA) / VIAJE); y = v.yq + (v.y1 - v.yq) * (1 - Math.pow(1 - k, 1.9)); if (k === 1) vuelo = null; }
+    scrollTo({ top: y, behavior: 'instant' }); suaveY = y; return { y, tension };
+  };
+
+  const ciclo = ms => {
+    requestAnimationFrame(ciclo); if (document.hidden) return;
+    const dt = Math.min(.05, (ms - msAnt) / 1000); msAnt = ms;
+    const viaje = vuelo && mundo ? avanzar(dt) : null;
+    const y = viaje ? viaje.y : Math.max(0, scrollY); ax += (px - ax) * .06; dom(y, ms); if (!mundo) return;
+    // si el salto es enorme (enlace del menú) la cámara no recorre toda la ciudad
+    if (Math.abs(y - suaveY) > V * 3) suaveY = y - Math.sign(y - suaveY) * V * 1.2;
+    suaveY += (y - suaveY) * (mueve ? .13 : 1);
+    // borde entre dos colores de sección visible en pantalla
+    let borde = null, a = 0; while (a < tops.length - 1 && tops[a + 1] <= y - 110) a++;
+    let palA = paradas[a].dataset.paleta, palB = palA;
+    if (a < tops.length - 1) { const t = tops[a + 1] - y; if (t < V + 110) { borde = t; palB = paradas[a + 1].dataset.paleta; } }
+    const s = situar(suaveY); mundo.cuadro(ms, { ...s, borde, palA, palB, mueve, tension: viaje ? viaje.tension : 0 });
+    // etiquetas pegadas a los nudos de la telaraña
+    const r = habilidades.getBoundingClientRect();
+    const listos = (s.parada === mundo.iHab && s.u < .3) || (s.parada === mundo.iHab - 1 && s.u > .86);
+    lista[0].parentNode.classList.toggle('listos', listos);
+    if (r.top < V && r.bottom > 0) {
+      const v = habilidades.firstElementChild.getBoundingClientRect();
+      lista.forEach((li, k) => { const [x, yy] = mundo.nudoEnPantalla(k), m = li.firstElementChild.offsetWidth / 2 + 6; li.style.transform = `translate(${Math.min(innerWidth - m, Math.max(m, x)).toFixed(1)}px,${(yy - v.top).toFixed(1)}px)`; });
+    }
+  };
+
+  /* Puntero */
+  addEventListener('pointermove', e => {
+    px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1;
+    if (mundo) mundo.mover(e.clientX, e.clientY, e.pointerType === 'mouse');
+    if (mueve && e.pointerType === 'mouse') retrato.style.setProperty('--ry', (px * 9).toFixed(1) + 'deg');
+  }, { passive: true });
+  canvas.addEventListener('mousedown', e => e.preventDefault()); // tres clics seguidos no seleccionan texto
+  const aviso = $('#aviso'); let quitaAviso;
+  const avisar = (texto, x, y) => {
+    clearTimeout(quitaAviso); aviso.classList.toggle('ver', !!texto); if (!texto) return;
+    aviso.textContent = texto; const w = aviso.offsetWidth, h = aviso.offsetHeight;
+    aviso.style.transform = `translate(${Math.min(innerWidth - w - 12, Math.max(12, x + 22))}px,${Math.min(innerHeight - h - 12, Math.max(76, y + 22))}px)`;
+    quitaAviso = setTimeout(() => aviso.classList.remove('ver'), 4000);
+  };
+  const disparar = e => {
+    if (!mundo || vuelo) return;
+    const r = mundo.tocar(e.clientX, e.clientY);
+    if (r === 'una') avisar('Ahora lanza la otra', e.clientX, e.clientY);
+    if (r === 'dos') avisar('Toca otra vez para balancearte', e.clientX, e.clientY);
+    if (r === 'impulso') { avisar(''); impulso(); }
+  };
+  canvas.addEventListener('click', disparar);
+
+  /* Retrato: la máscara aparece donde apunta el cursor o el dedo */
+  const mascara = crearMascara(retrato, () => mueve);
+  retrato.addEventListener('mousedown', e => e.preventDefault());
+  retrato.addEventListener('click', e => { if (e.pointerType !== 'touch') disparar(e); });
+  new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { o.disconnect(); setTimeout(mascara.presentar, 500); } }, { threshold: .5 }).observe(retrato);
+
+  /* Impulso: tensa las dos telarañas y sale disparado a la siguiente sección */
+  function impulso() {
+    const i = situar(scrollY).parada;
+    if (i === tops.length - 1) { mundo.frenar(); scrollTo({ top: 0, behavior: mueve ? 'smooth' : 'instant' }); return; }
+    const y1 = Math.min(document.documentElement.scrollHeight - V, tops[i + 1] - parseFloat(getComputedStyle(paradas[i + 1]).scrollMarginTop));
+    if (!mueve) { mundo.frenar(); scrollTo({ top: y1, behavior: 'instant' }); return; }
+    vuelo = { t: 0, y0: scrollY, yq: Math.max(scrollY, tops[i] + altos[i] - V), y1 }; mundo.despegar();
+  }
+  const frenar = () => { if (vuelo) { vuelo = null; mundo.frenar(); } };
+  addEventListener('wheel', frenar, { passive: true }); addEventListener('touchmove', frenar, { passive: true });
+  addEventListener('keydown', e => { if (/^(Arrow|Page|Home|End| )/.test(e.key)) frenar(); });
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', frenar));
+
+  /* Penales */
+  if (mundo) {
+    const grito = $('#grito'), marcador = $('#marcador');
+    $('#patear').addEventListener('click', () => mundo.patear(Math.random() * 2 - 1));
+    mundo.alPatear((fase, goles, tiros) => {
+      const que = { red: '¡Gol!', rebote: 'La tapó.', fuera: 'Afuera.' }[fase];
+      marcador.textContent = `${que} Goles: ${goles} de ${tiros}`;
+      if (fase === 'red') { grito.textContent = '¡Gooool!'; grito.classList.remove('va'); void grito.offsetWidth; grito.classList.add('va'); }
+    });
+  }
+  requestAnimationFrame(ciclo);
+})();
