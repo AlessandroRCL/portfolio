@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alessandro Condori, desarrollador de software</title>
-<meta name="claude:search" content="Portafolio personal en 3D de un desarrollador de software de Lima. Al bajar, o al lanzar dos telarañas y tocar una vez más, la cámara se balancea por una ciudad en rojo, azul y blanco, pasa por paneles con proyectos, una telaraña de habilidades y termina en un estadio lleno, con banderas y bengalas, donde se patean penales.">
+<meta name="claude:search" content="Portafolio personal en 3D de un desarrollador de software de Lima. Al bajar, o al lanzar dos telarañas y tocar una vez más, la cámara se balancea por una ciudad en rojo, azul y blanco, pasa por paneles con proyectos, una telaraña de habilidades y entra a un estadio lleno por una calle peatonal con hinchas y fuegos artificiales, y termina pateando penales.">
 <meta name="description" content="Alessandro Condori, estudiante de Ingeniería de Software en Lima. Webs, automatización y redes. Un portafolio en 3D para recorrer.">
 <meta property="og:title" content="Alessandro Condori, desarrollador de software">
 <meta property="og:description" content="Webs, automatización y redes. Un portafolio en 3D para recorrer.">
@@ -45,7 +45,7 @@
 
   <section id="sobre-mi" class="parada" data-paleta="blanco" data-escena="ciudad">
     <div class="vista sobre">
-      <figure id="retrato"><div class="foto"><img src="media/alessandro.webp" width="1392" height="1798" alt="Alessandro, con gorra hacia atrás y polo negro"><canvas aria-hidden="true"></canvas></div></figure>
+      <figure id="retrato"><div class="foto"><img src="media/alessandro.webp" width="1392" height="1798" decoding="async" alt="Alessandro, con gorra hacia atrás y polo negro"><canvas aria-hidden="true"></canvas></div></figure>
       <div>
         <h2>Experiencia adquirida hasta ahora</h2>
         <p>Soy alumno de Ingeniería de Software en la UPC, a punto de terminar la carrera. Trabajo en el área de TI de NovoGroup, un grupo de clínicas, donde configuro todo tipo de equipos, desde redes hasta cámaras de vigilancia. Me encargo de que el área funcione, automatizo procesos y mejoro el entorno de trabajo de los usuarios. Además, tengo mi propia marca de desarrollo de software, KALEX.</p>
@@ -123,7 +123,7 @@
   </section>
 
   <!-- data-uso es el texto que aparece al elegir la habilidad. -->
-  <section id="habilidades" class="parada" data-paleta="blanco" data-escena="habilidades">
+  <section id="habilidades" class="parada" data-paleta="blanco" data-escena="habilidades" data-viaje="1.5">
     <div class="vista habilidades">
       <div class="texto">
         <h2>Lo que uso, y en qué lo usé</h2>
@@ -147,9 +147,20 @@
     </div>
   </section>
 
+  <!-- data-viaje: cuántas pantallas de scroll dura el recorrido hasta la siguiente sección.
+       Los murales de la calle están al inicio de js/caminito.js. -->
+  <section id="caminito" class="parada" data-paleta="noche" data-escena="caminito" data-viaje="2.8">
+    <div class="vista calle">
+      <div class="texto">
+        <h2>El Caminito Íntimo</h2>
+        <p>La calle donde la hinchada se junta antes de entrar a Matute. Aquí no pasan carros, solo gente. Baja y entra conmigo por Occidente.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- Para poner una imagen tuya en el telón detrás del arco agrega: data-telon="media/mi-imagen.webp"
        Los textos de telones y trapos están al inicio de js/estadio.js. -->
-  <section id="cancha" class="parada" data-paleta="caldera" data-escena="cancha">
+  <section id="cancha" class="parada" data-paleta="noche" data-escena="cancha">
     <div class="vista cancha">
       <div class="texto">
         <h2>Soy muy hincha de Alianza Lima</h2>
@@ -157,9 +168,9 @@
       </div>
       <p id="grito" aria-hidden="true"></p>
       <div class="tiros">
-        <p class="orden">Elige dónde patear con un clic</p>
+        <p class="orden">Elige dónde patear con un clic <small>Mete 3 goles y seguimos</small></p>
         <button id="patear" type="button">Patear</button><!-- solo aparece al navegar con teclado -->
-        <p id="marcador" aria-live="polite">Goles: 0 de 0</p>
+        <p id="marcador" aria-live="polite">Goles: 0 de 3</p>
       </div>
     </div>
   </section>
@@ -170,7 +181,7 @@
       <p class="entrada">Cuéntame qué quieres construir, conectar o automatizar.</p>
       <p><a class="correo" href="mailto:alessandro.1901.ramiro@gmail.com">alessandro.1901.ramiro@gmail.com</a></p>
       <p class="botones">
-        <a class="boton" href="https://wa.me/51922758707?text=Hola%20Alessandro%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20contigo." target="_blank" rel="noopener">WhatsApp: 922 758 707</a>
+        <a class="boton" href="https://wa.me/51922758707?text=Hola%20Alessandro%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20contigo." target="_blank" rel="noopener">Contáctame</a>
         <a class="boton" href="https://www.linkedin.com/in/alessandro-ramiro-condori-lozano-86b68a35b" target="_blank" rel="noopener">LinkedIn</a>
         <a class="boton" href="https://github.com/AlessandroRCL" target="_blank" rel="noopener">GitHub</a>
       </p>
@@ -183,6 +194,7 @@
 <script src="js/paneles.js"></script>
 <script src="js/mascara.js"></script>
 <script src="js/estadio.js"></script>
+<script src="js/caminito.js"></script>
 <script src="js/escena.js"></script>
 <script src="js/app.js"></script>
 </body>

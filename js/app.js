@@ -34,8 +34,11 @@
 
   /* Medidas de cada sección */
   let tops = [], altos = [], V = 1;
+  const anchos = nudos.map(() => 60); // ancho de cada etiqueta, medido una sola vez
+  const viajes = paradas.map(p => +p.dataset.viaje || 1); // pantallas de scroll que dura el recorrido a la siguiente
   const medir = () => {
     V = innerHeight; tops = paradas.map(p => p.offsetTop); altos = paradas.map(p => p.offsetHeight);
+    nudos.forEach((b, k) => { anchos[k] = b.offsetWidth; });
     if (mundo) mundo.medir();
   };
   let espera; const remedir = () => { clearTimeout(espera); espera = setTimeout(medir, 80); };
@@ -45,8 +48,8 @@
   /* Dónde estamos: parada actual y avance (0 a 1) hacia la siguiente */
   const situar = y => {
     let i = 0; while (i < tops.length - 1 && y >= tops[i + 1]) i++;
-    const quieto = Math.max(0, altos[i] - V), dentro = y - tops[i];
-    const u = i === tops.length - 1 ? 0 : Math.min(1, Math.max(0, (dentro - quieto) / Math.min(V, altos[i])));
+    const tramo = Math.min(V * viajes[i], altos[i]), quieto = Math.max(0, altos[i] - tramo), dentro = y - tops[i];
+    const u = i === tops.length - 1 ? 0 : Math.min(1, Math.max(0, (dentro - quieto) / tramo));
     return { parada: i, u, hold: quieto ? Math.min(1, Math.max(0, dentro / quieto)) : 0 };
   };
 
@@ -57,9 +60,10 @@
   let previo = scrollY; addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - previo) > 8) { cuerpo.classList.toggle('bajando', y > previo && y > 80); previo = y; } }, { passive: true });
   let suaveY = scrollY, px = 0, py = 0, ax = 0;
 
+  let msNombre = 0;
   const dom = (y, ms) => {
     // el texto que sale se desvanece antes de chocar con el menú
-    if (mundo) { const s = situar(y); vistas.forEach((v, i) => { const o = i === s.parada ? Math.min(1, Math.max(0, 1 - (s.u - .1) / .28)) : 1; if (v.o !== o) { v.o = o; v.style.opacity = o; } }); }
+    if (mundo) { const s = situar(y); vistas.forEach((v, i) => { const o = i === s.parada ? Math.min(1, Math.max(0, 1 - (s.u - .1) / .28)) : i === s.parada + 1 && viajes[s.parada] > 1 ? Math.min(1, Math.max(0, (s.u - .88) / .1)) : 1; if (v.o !== o) { v.o = o; v.style.opacity = o; } }); }
     // color del encabezado según la sección que tiene detrás
     let arriba = 0; while (arriba < tops.length - 1 && tops[arriba + 1] - y < 40) arriba++;
     const ink = paradas[arriba].dataset.paleta === 'blanco' ? 'oscuro' : 'claro';
@@ -67,7 +71,8 @@
     let id = ''; for (let i = arriba; i >= 0; i--) if (paradas[i].id) { id = paradas[i].id; break; }
     enlaces.forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
     // el nombre se estira y encoge, un renglón contra el otro
-    if (y < V) {
+    if (y < V && ms - msNombre > 40) {
+      msNombre = ms;
       const s = mueve ? Math.sin(ms / 1900) * 7 + ax * 14 : 0;
       h1[0].style.setProperty('--ancho', (82 + s).toFixed(1) + '%'); h1[1].style.setProperty('--ancho', (94 - s).toFixed(1) + '%');
     }
@@ -78,7 +83,7 @@
   const avanzar = dt => {
     const v = vuelo; v.t += dt; let y, tension = 0;
     if (v.t < CARGA) { const k = v.t / CARGA; tension = k * k * (3 - 2 * k); y = v.y0 + (v.yq - v.y0) * tension; }
-    else { const k = Math.min(1, (v.t - CARGA) / VIAJE); y = v.yq + (v.y1 - v.yq) * (1 - Math.pow(1 - k, 1.9)); if (k === 1) vuelo = null; }
+    else { const k = Math.min(1, (v.t - CARGA) / v.dura); y = v.yq + (v.y1 - v.yq) * (1 - Math.pow(1 - k, v.curva)); if (k === 1) vuelo = null; }
     scrollTo({ top: y, behavior: 'instant' }); suaveY = y; return { y, tension };
   };
 
@@ -96,12 +101,11 @@
     if (a < tops.length - 1) { const t = tops[a + 1] - y; if (t < V + 110) { borde = t; palB = paradas[a + 1].dataset.paleta; } }
     const s = situar(suaveY); mundo.cuadro(ms, { ...s, borde, palA, palB, mueve, tension: viaje ? viaje.tension : 0 });
     // etiquetas pegadas a los nudos de la telaraña
-    const r = habilidades.getBoundingClientRect();
     const listos = (s.parada === mundo.iHab && s.u < .3) || (s.parada === mundo.iHab - 1 && s.u > .86);
     lista[0].parentNode.classList.toggle('listos', listos);
-    if (r.top < V && r.bottom > 0) {
+    if (listos) {
       const v = habilidades.firstElementChild.getBoundingClientRect();
-      lista.forEach((li, k) => { const [x, yy] = mundo.nudoEnPantalla(k), m = li.firstElementChild.offsetWidth / 2 + 6; li.style.transform = `translate(${Math.min(innerWidth - m, Math.max(m, x)).toFixed(1)}px,${(yy - v.top).toFixed(1)}px)`; });
+      lista.forEach((li, k) => { const [x, yy] = mundo.nudoEnPantalla(k), m = anchos[k] / 2 + 6; li.style.transform = `translate(${Math.min(innerWidth - m, Math.max(m, x)).toFixed(1)}px,${(yy - v.top).toFixed(1)}px)`; });
     }
   };
 
@@ -138,9 +142,12 @@
   function impulso() {
     const i = situar(scrollY).parada;
     if (i === tops.length - 1) { mundo.frenar(); scrollTo({ top: 0, behavior: mueve ? 'smooth' : 'instant' }); return; }
+    viajar(i);
+  }
+  function viajar(i) {
     const y1 = Math.min(document.documentElement.scrollHeight - V, tops[i + 1] - parseFloat(getComputedStyle(paradas[i + 1]).scrollMarginTop));
     if (!mueve) { mundo.frenar(); scrollTo({ top: y1, behavior: 'instant' }); return; }
-    vuelo = { t: 0, y0: scrollY, yq: Math.max(scrollY, tops[i] + altos[i] - V), y1 }; mundo.despegar();
+    vuelo = { t: 0, y0: scrollY, yq: Math.max(scrollY, tops[i] + altos[i] - V * viajes[i]), y1, dura: VIAJE * (1 + (viajes[i] - 1) * 1.25), curva: viajes[i] > 1 ? 1.25 : 1.9 }; mundo.despegar();
   }
   const frenar = () => { if (vuelo) { vuelo = null; mundo.frenar(); } };
   addEventListener('wheel', frenar, { passive: true }); addEventListener('touchmove', frenar, { passive: true });
@@ -149,12 +156,17 @@
 
   /* Penales */
   if (mundo) {
-    const grito = $('#grito'), marcador = $('#marcador');
+    const META = 3, grito = $('#grito'), marcador = $('#marcador');
     $('#patear').addEventListener('click', () => mundo.patear(Math.random() * 2 - 1));
     mundo.alPatear((fase, goles, tiros) => {
       const que = { red: '¡Gol!', rebote: 'La tapó.', fuera: 'Afuera.' }[fase];
-      marcador.textContent = `${que} Goles: ${goles} de ${tiros}`;
-      if (fase === 'red') { grito.textContent = '¡Gooool!'; grito.classList.remove('va'); void grito.offsetWidth; grito.classList.add('va'); }
+      marcador.textContent = `${que} Goles: ${goles} de ${META}`;
+      if (fase === 'red') { grito.textContent = goles >= META ? '¡Triplete!' : '¡Gooool!'; grito.classList.remove('va'); void grito.offsetWidth; grito.classList.add('va'); }
+      // con el tercer gol se celebra un momento y se pasa solo a la última sección
+      if (goles >= META) {
+        const i = paradas.findIndex(p => p.id === 'cancha'), y = scrollY;
+        setTimeout(() => { mundo.reiniciar(); marcador.textContent = `Goles: 0 de ${META}`; if (!vuelo && Math.abs(scrollY - y) < V * .25) viajar(i); }, 2600);
+      }
     });
   }
   requestAnimationFrame(ciclo);
