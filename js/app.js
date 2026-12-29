@@ -32,6 +32,12 @@
   boton.addEventListener('click', () => { mueve = !mueve; pintaBoton(); });
   reducido.addEventListener('change', e => { mueve = !e.matches; pintaBoton(); });
 
+  /* Sonido: se despierta con el primer clic o toque, y se puede silenciar */
+  const sonido = crearSonido(), botonSonido = $('#sonido');
+  const pintaSonido = () => { botonSonido.setAttribute('aria-pressed', sonido.activo); botonSonido.title = sonido.activo ? 'Silenciar' : 'Activar sonido'; };
+  pintaSonido(); botonSonido.addEventListener('click', () => { sonido.alternar(); pintaSonido(); if (sonido.activo) sonido.telarana(0); });
+  for (const t of ['pointerup', 'keydown']) addEventListener(t, sonido.despierta, { passive: true });
+
   /* Medidas de cada sección */
   let tops = [], altos = [], V = 1;
   const anchos = nudos.map(() => 60); // ancho de cada etiqueta, medido una sola vez
@@ -78,13 +84,27 @@
     }
   };
 
-  let vuelo = null, msAnt = 0;
+  let vuelo = null, msAnt = 0, paradaAntes = 0, avanceAntes = 0;
   const CARGA = .5, VIAJE = 1.75;
   const avanzar = dt => {
     const v = vuelo; v.t += dt; let y, tension = 0;
     if (v.t < CARGA) { const k = v.t / CARGA; tension = k * k * (3 - 2 * k); y = v.y0 + (v.yq - v.y0) * tension; }
     else { const k = Math.min(1, (v.t - CARGA) / v.dura); y = v.yq + (v.y1 - v.yq) * (1 - Math.pow(1 - k, v.curva)); if (k === 1) vuelo = null; }
     scrollTo({ top: y, behavior: 'instant' }); suaveY = y; return { y, tension };
+  };
+
+  /* Música según el recorrido: [volumen, brillo] de cada pista. u va de 0 a 1 hacia la siguiente sección */
+  let avisado = false;
+  const rampa = (x, a, b) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const musicaEn = ({ parada, u }) => {
+    const cam = mundo.iHab + 1;
+    if (parada === mundo.iHab) return { josimar: [rampa(u, .22, .7)] };                 // empieza antes de doblar hacia el Caminito
+    if (parada === cam) return {
+      josimar: [1 - .78 * rampa(u, .36, .5) - .22 * rampa(u, .55, .68), 1 - .45 * rampa(u, .48, .56)], // baja al llegar a Occidente
+      cantico: [rampa(u, .42, .66), .25 + .75 * rampa(u, .56, .67)]                     // se oye apagado en el túnel y estalla al salir
+    };
+    if (parada === cam + 1) return { cantico: [1 - rampa(u, .3, .95)] };                // se queda atrás al salir del estadio
+    return {};
   };
 
   const ciclo = ms => {
@@ -100,6 +120,11 @@
     let palA = paradas[a].dataset.paleta, palB = palA;
     if (a < tops.length - 1) { const t = tops[a + 1] - y; if (t < V + 110) { borde = t; palB = paradas[a + 1].dataset.paleta; } }
     const s = situar(suaveY); mundo.cuadro(ms, { ...s, borde, palA, palB, mueve, tension: viaje ? viaje.tension : 0 });
+    // al bajar con scroll también sale una telaraña: suena más suave y solo hacia adelante
+    if (mueve && !vuelo && s.parada < mundo.iHab && s.parada === paradaAntes && avanceAntes < .04 && s.u >= .04) sonido.telarana(s.parada % 2 ? -1 : 1, true);
+    paradaAntes = s.parada; avanceAntes = s.u;
+    sonido.mezcla(musicaEn(s), dt);
+    if (!avisado && sonido.falta && ((s.parada === mundo.iHab && s.u > .6) || s.parada === mundo.iHab + 1)) { avisado = true; avisar('Haz clic para escuchar la música', innerWidth / 2 - 150, innerHeight * .62); }
     // etiquetas pegadas a los nudos de la telaraña
     const listos = (s.parada === mundo.iHab && s.u < .3) || (s.parada === mundo.iHab - 1 && s.u > .86);
     lista[0].parentNode.classList.toggle('listos', listos);
@@ -126,6 +151,7 @@
   const disparar = e => {
     if (!mundo || vuelo) return;
     const r = mundo.tocar(e.clientX, e.clientY);
+    if (r === 'una' || r === 'dos') { sonido.despierta(); sonido.telarana(e.clientX / innerWidth * 2 - 1); }
     if (r === 'una') avisar('Ahora lanza la otra', e.clientX, e.clientY);
     if (r === 'dos') avisar('Toca otra vez para balancearte', e.clientX, e.clientY);
     if (r === 'impulso') { avisar(''); impulso(); }
@@ -161,6 +187,7 @@
     mundo.alPatear((fase, goles, tiros) => {
       const que = { red: '¡Gol!', rebote: 'La tapó.', fuera: 'Afuera.' }[fase];
       marcador.textContent = `${que} Goles: ${goles} de ${META}`;
+      if (fase === 'red') sonido.gol();
       if (fase === 'red') { grito.textContent = goles >= META ? '¡Triplete!' : '¡Gooool!'; grito.classList.remove('va'); void grito.offsetWidth; grito.classList.add('va'); }
       // con el tercer gol se celebra un momento y se pasa solo a la última sección
       if (goles >= META) {

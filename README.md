@@ -9,6 +9,7 @@ Página estática en HTML, CSS y JavaScript, sin paso de compilación. Abre `ind
 - `js/estadio.js`: fachada y túnel de Occidente, tribunas, hinchada, telones, sombrillas, banderas, bengalas y humo.
 - `js/mascara.js`: mancha roja que descubre la silueta al pasar el cursor sobre el retrato. Sus ajustes están en `MANCHA`.
 - `js/paneles.js`: dibujo animado de cada panel de proyecto.
+- `js/sonido.js`: sonido de la telaraña y música. Los volúmenes están en `VOLUMEN` y `PISTAS`. En qué parte suena cada canción se decide en `musicaEn`, en `js/app.js`.
 - `js/app.js`: une el scroll, el puntero y los botones con la escena.
 - `js/three.min.js`: Three.js (licencia MIT).
 

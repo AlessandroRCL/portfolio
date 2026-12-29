@@ -30,6 +30,9 @@ nav{display:flex;gap:28px}
 nav a{text-decoration:none;font-weight:600;font-size:16px;padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 7px)/0 2px no-repeat;transition:background-size .25s}
 nav a:hover,nav a[aria-current]{background-size:100% 2px}
 .acciones{justify-self:end;display:flex;align-items:center;gap:18px}
+#sonido{display:grid;place-items:center;width:44px;height:44px;margin-right:-6px;padding:0;color:inherit;background:none;border:0;cursor:pointer}
+#sonido path:not(:first-child){fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+#sonido[aria-pressed=true] .mudo,#sonido[aria-pressed=false] .ondas{display:none}
 #movimiento{font:600 14px/1.2 "Instrument Sans",sans-serif;color:inherit;background:none;border:0;padding:14px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
 
 /* Botones: esquina cortada, como viñeta */
@@ -121,7 +124,7 @@ footer{position:absolute;left:var(--margen);bottom:24px;font-size:15px;font-weig
 .sin3d #nudos{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .sin3d #nudos li{position:static}
 .sin3d #nudos button{transform:none}
-.sin3d .tiros,.sin3d #movimiento{display:none}
+.sin3d .tiros,.sin3d #movimiento,.sin3d #sonido{display:none}
 
 @media(max-width:1000px){
   header{grid-template-columns:1fr auto}
@@ -151,9 +154,14 @@ footer{position:absolute;left:var(--margen);bottom:24px;font-size:15px;font-weig
   .correo{font-size:min(5vw,30px);font-stretch:78%;text-underline-offset:6px;white-space:nowrap}
 }
 @media(max-width:480px){
-  .acciones{gap:16px}
+  .acciones{gap:10px}
   .largo{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}
   .boton.chico{padding:0 14px}
+}
+@media(max-width:359px){
+  .marca{font-size:16px}
+  .acciones{gap:4px}
+  .boton.chico{padding:0 10px;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
