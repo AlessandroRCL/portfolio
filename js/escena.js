@@ -472,7 +472,7 @@ function crearEscena(canvas, secciones) {
   }
 
   /* ---------- Cuadro ---------- */
-  let tAnt = 0, reloj = 0, intro = 0, actual = 0, tPanel = 0;
+  let enPuerta = false, tAnt = 0, reloj = 0, intro = 0, actual = 0, tPanel = 0;
   function cuadro(ms, { parada, u, hold, borde, palA, palB, mueve, tension = 0 }) {
     const dt = Math.min(.05, (ms - tAnt) / 1000 || .016); tAnt = ms; if (mueve) reloj += dt; U.uT.value = reloj;
     U.uA.value = PALETAS[palA]; U.uC.value = PALETAS[palB]; U.uB.value = borde == null ? -9999 : (H - borde) * U.uDpr.value;
@@ -548,7 +548,7 @@ function crearEscena(canvas, secciones) {
 
     // telarañas
     const cerca = i => parada === i || parada + 1 === i;
-    intro = mueve ? Math.min(1.1, intro + dt / 2) : 1.1; telaInicio.h.crece.value = intro;
+    if (!enPuerta) intro = mueve ? Math.min(1.1, intro + dt / 2) : 1.1; telaInicio.h.crece.value = intro;
     for (const [t, i] of [[telaInicio, 0], [telaHab, iHab]]) {
       t.grupo.visible = cerca(i); if (!t.grupo.visible || !mueve) continue;
       const fuerza = Math.hypot(raton.vx, raton.vy);
@@ -587,6 +587,7 @@ function crearEscena(canvas, secciones) {
   medir();
   return {
     medir, cuadro, paradas,
+    puerta(si) { enPuerta = si; }, // la telaraña de la portada se teje recién al entrar
     redibujar() { estadio.pintar(); caminito.pintar(); paneles.forEach(p => { if (p.dibujo) { p.dibujo(p.ctx, 3); p.tex.needsUpdate = true; } }); },
     mover(cx, cy, mouse) { raton.mouse = mouse; const x = cx / W * 2 - 1, y = 1 - cy / H * 2; raton.vx = lim(raton.vx + x - raton.x, -.2, .2); raton.vy = lim(raton.vy + y - raton.y, -.2, .2); raton.x = x; raton.y = y; },
     tocar(cx, cy) {

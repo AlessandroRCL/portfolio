@@ -39,3 +39,7 @@ Dos clics pegan una telaraña por mano y el tercero lanza la cámara a la siguie
 - Las telarañas grandes se duermen cuando casi no se mueven. Su sensibilidad está en `empuja` y `tope`.
 - La ciudad y el estadio se dibujan solo cuando la cámara puede verlos.
 - La hinchada del estadio va por sectores. Para aligerar, sube `salto` en `js/estadio.js` o baja la cantidad de `gente` en `js/caminito.js`.
+
+## Entrada y sonido
+
+Los navegadores no permiten que una página suene sin que el visitante haya hecho clic. Por eso la portada pide "Entrar": con ese clic, la música arranca sola al llegar al inventario. El texto está en `#puerta`, en `index.html`.

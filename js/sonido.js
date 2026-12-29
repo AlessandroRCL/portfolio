@@ -32,10 +32,10 @@ function crearSonido() {
 
   /* ---------- Música ---------- */
   const web = location.protocol.startsWith('http');
-  const pistas = Object.entries(PISTAS).map(([nombre, p]) => ({ nombre, ...p, el: null, hay: !web, nivel: 0, meta: 0, brillo: 1, gana: null, filtro: null, espera: false }));
+  const pistas = Object.entries(PISTAS).map(([nombre, p]) => ({ nombre, ...p, el: null, hay: web ? null : true, nivel: 0, meta: 0, brillo: 1, gana: null, filtro: null, espera: false }));
   if (web) for (const p of pistas) fetch(p.archivo, { method: 'HEAD' }).then(r => { p.hay = r.ok; }).catch(() => {});
   function monta(p) {
-    if (p.el || !p.hay) return; p.el = new Audio(p.archivo); p.el.loop = true; p.el.preload = 'auto'; p.el.volume = web ? 1 : 0;
+    if (p.el || p.hay === false) return; p.el = new Audio(p.archivo); p.el.loop = true; p.el.preload = 'auto'; p.el.volume = web ? 1 : 0;
     p.el.addEventListener('error', () => { p.hay = false; });
   }
   // en internet pasa por filtros (dentro del túnel se oye apagada); con doble clic en el archivo solo cambia el volumen
@@ -49,7 +49,7 @@ function crearSonido() {
     for (const p of pistas) {
       const [meta, brillo = 1] = metas[p.nombre] || [0]; p.meta = activo && !document.hidden ? meta : 0;
       if (p.meta > 0 && !p.el) monta(p); // empieza a descargar recién cuando hace falta
-      if (!p.el || !tocado || !p.hay) continue;
+      if (!p.el || !tocado || p.hay === false) continue;
       if (p.meta > .01 && p.el.paused && !p.espera) {
         if (p.nivel < .02) p.el.currentTime = 0; p.espera = true; conecta(p);
         p.el.play().catch(e => { if (e.name === 'NotAllowedError') tocado = false; }).finally(() => { p.espera = false; });
@@ -96,6 +96,7 @@ function crearSonido() {
     get falta() { return activo && !tocado && pistas.some(p => p.hay); }, // hay música, pero nadie ha tocado la página
     get activo() { return activo; },
     telarana(lado, suave) { if (activo && ctx && ctx.state !== 'closed' && !document.hidden) telarana(ctx, lado, suave ? VOLUMEN.balanceo : VOLUMEN.telarana); },
+    poner(si) { if (si !== activo) this.alternar(); else if (si) despierta(); },
     alternar() { activo = !activo; try { localStorage.setItem('sonido', activo ? 'si' : 'no'); } catch { /* no se recuerda */ } if (activo) despierta(); else { calla(); if (ctx) ctx.suspend().catch(() => {}); } return activo; },
     // para pruebas: dibuja el sonido en memoria sin reproducirlo
     async muestra(lado = 1) { const c = new OfflineAudioContext(2, 44100 * .6, 44100), s = salida, r = ruido, m = maestro; prepara(c, c.destination); telarana(c, lado, VOLUMEN.telarana); salida = s; ruido = r; maestro = m; return c.startRendering(); }

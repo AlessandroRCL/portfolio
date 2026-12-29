@@ -38,6 +38,25 @@
   pintaSonido(); botonSonido.addEventListener('click', () => { sonido.alternar(); pintaSonido(); if (sonido.activo) sonido.telarana(0); });
   for (const t of ['pointerup', 'keydown']) addEventListener(t, sonido.despierta, { passive: true });
 
+  /* Puerta de entrada: el primer clic es el que da permiso para que suene la música más adelante */
+  const raiz = document.documentElement, puerta = $('#puerta');
+  if (mundo) {
+    const resto = [$('.saltar'), $('header'), ...paradas.slice(1)], entrar = $('#entrar');
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    puerta.hidden = false; raiz.classList.add('espera'); resto.forEach(e => { e.inert = true; }); mundo.puerta(true); scrollTo(0, 0);
+    const insiste = () => { entrar.classList.remove('mira'); void entrar.offsetWidth; entrar.classList.add('mira'); }; // si intenta bajar, el botón llama la atención
+    const abre = conSonido => {
+      if (puerta.hidden) return; puerta.hidden = true; raiz.classList.remove('espera'); resto.forEach(e => { e.inert = false; }); mundo.puerta(false);
+      removeEventListener('wheel', insiste); removeEventListener('touchmove', insiste);
+      sonido.poner(conSonido); pintaSonido(); if (conSonido) sonido.telarana(.4);
+      medir(); const destino = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (destino && destino.id !== 'inicio') requestAnimationFrame(() => destino.scrollIntoView({ behavior: 'instant' }));
+    };
+    addEventListener('wheel', insiste, { passive: true }); addEventListener('touchmove', insiste, { passive: true });
+    entrar.addEventListener('click', () => abre(true)); $('#entrar-mudo').addEventListener('click', () => abre(false));
+    const enfoca = () => { if (!puerta.hidden) entrar.focus({ preventScroll: true, focusVisible: false }); };
+    enfoca(); addEventListener('load', () => setTimeout(enfoca, 60)); // con un enlace directo (#cancha) el navegador le quita el foco
+  }
+
   /* Medidas de cada sección */
   let tops = [], altos = [], V = 1;
   const anchos = nudos.map(() => 60); // ancho de cada etiqueta, medido una sola vez
@@ -154,6 +173,7 @@
   };
   const disparar = e => {
     if (!mundo || vuelo) return;
+    if (!puerta.hidden) { $('#entrar').click(); return; } // tocar la ciudad también es entrar
     const r = mundo.tocar(e.clientX, e.clientY);
     if (r === 'una' || r === 'dos') { sonido.despierta(); sonido.telarana(e.clientX / innerWidth * 2 - 1); }
     if (r === 'una') avisar('Ahora lanza la otra', e.clientX, e.clientY);
