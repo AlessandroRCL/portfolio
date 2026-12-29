@@ -94,11 +94,13 @@
   };
 
   /* Música según el recorrido: [volumen, brillo] de cada pista. u va de 0 a 1 hacia la siguiente sección */
-  let avisado = false;
+  let avisado = 0;
   const rampa = (x, a, b) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
   const musicaEn = ({ parada, u }) => {
-    const cam = mundo.iHab + 1;
-    if (parada === mundo.iHab) return { josimar: [rampa(u, .22, .7)] };                 // empieza antes de doblar hacia el Caminito
+    const cam = mundo.iHab + 1, inventario = mundo.iHab - 1, bajito = .3;
+    if (parada === inventario - 1) return { josimar: [bajito * rampa(u, .6, 1)] };       // aparece al llegar al inventario
+    if (parada === inventario) return { josimar: [bajito + .1 * rampa(u, 0, 1)] };       // de fondo, bajito
+    if (parada === mundo.iHab) return { josimar: [bajito + .1 + (.9 - bajito) * rampa(u, .22, .7)] }; // sube al doblar hacia el Caminito
     if (parada === cam) return {
       josimar: [1 - .78 * rampa(u, .36, .5) - .22 * rampa(u, .55, .68), 1 - .45 * rampa(u, .48, .56)], // baja al llegar a Occidente
       cantico: [rampa(u, .42, .66), .25 + .75 * rampa(u, .56, .67)]                     // se oye apagado en el túnel y estalla al salir
@@ -124,7 +126,9 @@
     if (mueve && !vuelo && s.parada < mundo.iHab && s.parada === paradaAntes && avanceAntes < .04 && s.u >= .04) sonido.telarana(s.parada % 2 ? -1 : 1, true);
     paradaAntes = s.parada; avanceAntes = s.u;
     sonido.mezcla(musicaEn(s), dt);
-    if (!avisado && sonido.falta && ((s.parada === mundo.iHab && s.u > .6) || s.parada === mundo.iHab + 1)) { avisado = true; avisar('Haz clic para escuchar la música', innerWidth / 2 - 150, innerHeight * .62); }
+    // si nadie ha tocado la página, el navegador no deja sonar: se avisa al empezar la música y otra vez en el Caminito
+    const momento = s.parada === mundo.iHab - 1 ? 1 : s.parada === mundo.iHab + 1 ? 2 : 0;
+    if (momento > avisado && sonido.falta) { avisado = momento; avisar('Haz clic para escuchar la música', innerWidth / 2 - 150, innerHeight * (innerWidth < 761 ? .45 : .84)); }
     // etiquetas pegadas a los nudos de la telaraña
     const listos = (s.parada === mundo.iHab && s.u < .3) || (s.parada === mundo.iHab - 1 && s.u > .86);
     lista[0].parentNode.classList.toggle('listos', listos);
